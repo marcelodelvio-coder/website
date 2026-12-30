@@ -5,20 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Marcelo Gomes | AI video ads</title>
   <meta name="description" content="AI video ads that tell a story and show your product. Short ads from €300, story ads and monthly packages. Made for Monnalisa and Kitastic.">
-  <link rel="canonical" href="https://website-nu-azure-16.vercel.app/">
+  <link rel="canonical" href="https://marcelogomes.site/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Marcelo Gomes">
   <meta property="og:title" content="Marcelo Gomes | AI video ads">
   <meta property="og:description" content="AI video ads that tell a story and show your product. Short ads from €300, story ads and monthly packages. Made for Monnalisa and Kitastic.">
-  <meta property="og:url" content="https://website-nu-azure-16.vercel.app/">
-  <meta property="og:image" content="https://website-nu-azure-16.vercel.app/share-image.jpg">
+  <meta property="og:url" content="https://marcelogomes.site/">
+  <meta property="og:image" content="https://marcelogomes.site/share-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Marcelo Gomes: AI video ads that tell a story and show your product">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
   <style>
     /* ── Reset ─────────────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -157,7 +158,6 @@
       font-size: 13px; font-weight: 500; letter-spacing: 0.22em;
       text-transform: uppercase; color: #3FE0E0;
       margin-bottom: 20px;
-      opacity: 0; animation: fadeUp 0.8s var(--ease-out) 0.2s forwards;
     }
     .hero-name {
       font-family: var(--serif); font-weight: 600;
@@ -165,26 +165,20 @@
       line-height: 0.92; letter-spacing: -0.03em;
       color: #fff; white-space: nowrap;
       margin-bottom: 28px;
-      opacity: 0; animation: fadeUp 1s var(--ease-out) 0.4s forwards;
     }
     .hero-tagline {
       font-family: var(--serif); font-style: italic; font-weight: 400;
       font-size: clamp(24px, 3vw, 38px); line-height: 1.25;
       color: #fff; letter-spacing: 0.01em;
       margin-bottom: 36px;
-      opacity: 0; animation: fadeUp 0.8s var(--ease-out) 0.7s forwards;
     }
 
     .hero-actions {
       display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
-      opacity: 0; animation: fadeUp 0.8s var(--ease-out) 1s forwards;
     }
     .hero-clients {
       margin-top: 34px; font-size: 17px; color: rgba(255,255,255,0.88);
-      opacity: 0; animation: fadeUp 0.8s var(--ease-out) 1.2s forwards;
     }
-    @keyframes fadeUp  { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
-    @keyframes fadeIn  { from { opacity:0; } to { opacity:1; } }
 
     /* Cyan bottom rule */
     .hero-rule {
@@ -887,6 +881,7 @@
       overflow: hidden;
       perspective: 700px;
     }
+    .mosaic-cell picture { display: contents; }
     .mosaic-cell img {
       width: 100%; height: 100%; object-fit: cover;
       transform-origin: center;
@@ -966,47 +961,47 @@
   <div class="hero-mosaic">
     <!-- Row 1 → drifts left -->
     <div class="mosaic-row">
-      <div class="mosaic-cell"><img src="hero-images/hero-01.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell"><img src="hero-images/hero-02.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell"><img src="hero-images/hero-03.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell"><img src="hero-images/hero-04.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell" aria-hidden="true"><img src="hero-images/hero-01.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell" aria-hidden="true"><img src="hero-images/hero-02.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell" aria-hidden="true"><img src="hero-images/hero-03.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell" aria-hidden="true"><img src="hero-images/hero-04.png" alt="" loading="eager"></div>
+      <div class="mosaic-cell"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-01-phone.webp"><img src="hero-images/hero-01.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-02-phone.webp"><img src="hero-images/hero-02.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-03-phone.webp"><img src="hero-images/hero-03.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-04-phone.webp"><img src="hero-images/hero-04.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell" aria-hidden="true"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-01-phone.webp"><img src="hero-images/hero-01.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell" aria-hidden="true"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-02-phone.webp"><img src="hero-images/hero-02.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell" aria-hidden="true"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-03-phone.webp"><img src="hero-images/hero-03.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell" aria-hidden="true"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-04-phone.webp"><img src="hero-images/hero-04.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
     </div>
     <!-- Row 2 → drifts right -->
     <div class="mosaic-row">
-      <div class="mosaic-cell"><img src="hero-images/hero-05.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell"><img src="hero-images/hero-walter.jpg" alt="" loading="eager"></div>
-      <div class="mosaic-cell"><img src="hero-images/hero-07.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell"><img src="hero-images/hero-08.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell" aria-hidden="true"><img src="hero-images/hero-05.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell" aria-hidden="true"><img src="hero-images/hero-walter.jpg" alt="" loading="eager"></div>
-      <div class="mosaic-cell" aria-hidden="true"><img src="hero-images/hero-07.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell" aria-hidden="true"><img src="hero-images/hero-08.png" alt="" loading="eager"></div>
+      <div class="mosaic-cell"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-05-phone.webp"><img src="hero-images/hero-05.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-walter-phone.webp"><img src="hero-images/hero-walter.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-07-phone.webp"><img src="hero-images/hero-07.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-08-phone.webp"><img src="hero-images/hero-08.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell" aria-hidden="true"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-05-phone.webp"><img src="hero-images/hero-05.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell" aria-hidden="true"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-walter-phone.webp"><img src="hero-images/hero-walter.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell" aria-hidden="true"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-07-phone.webp"><img src="hero-images/hero-07.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell" aria-hidden="true"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-08-phone.webp"><img src="hero-images/hero-08.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
     </div>
     <!-- Row 3 → drifts left, faster -->
     <div class="mosaic-row">
-      <div class="mosaic-cell"><img src="hero-images/hero-09.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell"><img src="hero-images/hero-10.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell"><img src="hero-images/hero-11.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell"><img src="hero-images/hero-12.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell" aria-hidden="true"><img src="hero-images/hero-09.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell" aria-hidden="true"><img src="hero-images/hero-10.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell" aria-hidden="true"><img src="hero-images/hero-11.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell" aria-hidden="true"><img src="hero-images/hero-12.png" alt="" loading="eager"></div>
+      <div class="mosaic-cell"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-09-phone.webp"><img src="hero-images/hero-09.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-10-phone.webp"><img src="hero-images/hero-10.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-11-phone.webp"><img src="hero-images/hero-11.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-12-phone.webp"><img src="hero-images/hero-12.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell" aria-hidden="true"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-09-phone.webp"><img src="hero-images/hero-09.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell" aria-hidden="true"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-10-phone.webp"><img src="hero-images/hero-10.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell" aria-hidden="true"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-11-phone.webp"><img src="hero-images/hero-11.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell" aria-hidden="true"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-12-phone.webp"><img src="hero-images/hero-12.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
     </div>
     <!-- Row 4 → drifts right, faster -->
     <div class="mosaic-row">
-      <div class="mosaic-cell"><img src="hero-images/hero-13.jpeg" alt="" loading="eager"></div>
-      <div class="mosaic-cell"><img src="hero-images/hero-14.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell"><img src="hero-images/hero-15.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell"><img src="hero-images/hero-16.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell" aria-hidden="true"><img src="hero-images/hero-13.jpeg" alt="" loading="eager"></div>
-      <div class="mosaic-cell" aria-hidden="true"><img src="hero-images/hero-14.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell" aria-hidden="true"><img src="hero-images/hero-15.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell" aria-hidden="true"><img src="hero-images/hero-16.png" alt="" loading="eager"></div>
+      <div class="mosaic-cell"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-13-phone.webp"><img src="hero-images/hero-13.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-14-phone.webp"><img src="hero-images/hero-14.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-15-phone.webp"><img src="hero-images/hero-15.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-16-phone.webp"><img src="hero-images/hero-16.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell" aria-hidden="true"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-13-phone.webp"><img src="hero-images/hero-13.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell" aria-hidden="true"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-14-phone.webp"><img src="hero-images/hero-14.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell" aria-hidden="true"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-15-phone.webp"><img src="hero-images/hero-15.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
+      <div class="mosaic-cell" aria-hidden="true"><picture><source media="(max-width: 600px)" srcset="hero-images/hero-16-phone.webp"><img src="hero-images/hero-16.webp" alt="" decoding="async" fetchpriority="low"></picture></div>
     </div>
   </div>
   <!-- Flat dark-blue overlay -->
@@ -1349,7 +1344,7 @@ const DRAMAS = [
     client:'Kitastic',
     clientUrl:'https://kitastic.com',
     role:'AI video generation and editing',
-    description:'Walter\'s cat Daisy needs a vet, but she is scared and hiding. A rescue worker comes to his door with a carrier that helps her settle. An AI story ad for Kitastic, a US cat carrier brand.',
+    description:'Walter\'s cat Daisy needs a vet, but she is scared and hiding. A rescue worker comes to his door with a carrier that helps her settle. An AI story ad for Kitastic, a cat carrier brand.',
   },
   {
     title:'You Forgot Your Cat!',
@@ -1362,7 +1357,7 @@ const DRAMAS = [
     client:'Kitastic',
     clientUrl:'https://kitastic.com',
     role:'AI video generation and editing',
-    description:'Sarah takes in a frightened cat that screams on every trip. Then a woman in the vet\'s waiting room shows her a calmer way to carry him. An AI story ad for Kitastic, a US cat carrier brand.',
+    description:'Sarah takes in a frightened cat that screams on every trip. Then a woman in the vet\'s waiting room shows her a calmer way to carry him. An AI story ad for Kitastic, a cat carrier brand.',
   },
 ];
 

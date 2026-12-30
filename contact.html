@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Get a quote | Marcelo Gomes</title>
   <meta name="description" content="Tell me about your brand and get a quote for AI video ads. I reply within 24 hours.">
-  <link rel="canonical" href="https://website-nu-azure-16.vercel.app/contact.html">
+  <link rel="canonical" href="https://marcelogomes.site/contact.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Marcelo Gomes">
   <meta property="og:title" content="Get a quote | Marcelo Gomes">
   <meta property="og:description" content="Tell me about your brand and get a quote for AI video ads. I reply within 24 hours.">
-  <meta property="og:url" content="https://website-nu-azure-16.vercel.app/contact.html">
-  <meta property="og:image" content="https://website-nu-azure-16.vercel.app/share-image.jpg">
+  <meta property="og:url" content="https://marcelogomes.site/contact.html">
+  <meta property="og:image" content="https://marcelogomes.site/share-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Marcelo Gomes: AI video ads that tell a story and show your product">
@@ -457,49 +457,46 @@ document.addEventListener('keydown', e => {
 });
 
 /* ── Quote form ──
-   Web3Forms (web3forms.com) turns each message into an email. Paste your access key here.
-   With no key, the form opens the visitor's email app with their answers filled in. */
-const FORM_KEY = '';
+   Web3Forms (web3forms.com) turns each message into an email. This access key is safe to be public. */
+const FORM_KEY = 'e3f94832-8170-4761-ad87-4449de6341b4';
 
-function showStatus(text, bad) {
+/* If sending fails, the email link carries the visitor's answers so nothing is lost */
+function showStatus(text, failed) {
   const status = el('q-status');
-  status.className = 'qf-status' + (bad ? ' bad' : '');
+  status.className = 'qf-status' + (failed ? ' bad' : '');
   status.textContent = text;
-  if (!bad) return;
+  if (!failed) return;
+  const body = `Name: ${failed.get('name')}\nEmail: ${failed.get('email')}\nBrand or website: ${failed.get('brand')}\nBudget range: ${failed.get('budget')}\n\n${failed.get('message')}`;
   const a = document.createElement('a');
-  a.href = 'mailto:' + settings.email; a.textContent = settings.email;
+  a.href = `mailto:${settings.email}?subject=${encodeURIComponent(failed.get('subject'))}&body=${encodeURIComponent(body)}`;
+  a.textContent = settings.email;
   status.append(' ', a);
 }
 
 el('quote-form').addEventListener('submit', async e => {
   e.preventDefault();
   const form = e.target, send = el('q-send');
-  const { botcheck, ...answers } = Object.fromEntries(new FormData(form));
-  if (botcheck) return;
-  const subject = 'Quote request from ' + answers.name;
-
-  if (!FORM_KEY) {
-    const body = `Name: ${answers.name}\nEmail: ${answers.email}\nBrand or website: ${answers.brand}\nBudget range: ${answers.budget}\n\n${answers.message}`;
-    location.href = `mailto:${settings.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    showStatus('Your email app should open with your message ready to send. If it does not, email me at', true);
-    el('q-status').classList.remove('bad');
-    return;
-  }
+  const message = new FormData(form);
+  if (message.get('botcheck')) return;
+  message.delete('botcheck');
+  message.append('access_key', FORM_KEY);
+  message.append('subject', 'Quote request from ' + message.get('name'));
+  message.append('from_name', 'Website quote form');
+  message.append('replyto', message.get('email'));
 
   send.disabled = true; send.textContent = 'Sending…'; showStatus('');
   try {
     const res = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: FORM_KEY, subject, from_name: 'Website quote form', replyto: answers.email, ...answers }),
+      body: message,
     });
     const data = await res.json();
     if (!res.ok || !data.success) throw new Error(data.message || res.status);
     form.reset();
-    showStatus('Thank you, your message was sent. I reply within 24 hours.');
+    showStatus('Thanks, I got your message. I reply within 24 hours.');
   } catch (err) {
     console.warn('Quote form:', err.message);
-    showStatus('Your message was not sent. Please try again, or email me at', true);
+    showStatus('Your message was not sent. Please try again, or email me at', message);
   }
   send.disabled = false; send.textContent = 'Get a quote';
 });

@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About | Marcelo Gomes</title>
   <meta name="description" content="I've made 300+ short video ads for brands and apps. AI video ads, story ads and short films, based in Europe and working globally.">
-  <link rel="canonical" href="https://website-nu-azure-16.vercel.app/about.html">
+  <link rel="canonical" href="https://marcelogomes.site/about.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Marcelo Gomes">
   <meta property="og:title" content="About | Marcelo Gomes">
   <meta property="og:description" content="I've made 300+ short video ads for brands and apps. AI video ads, story ads and short films, based in Europe and working globally.">
-  <meta property="og:url" content="https://website-nu-azure-16.vercel.app/about.html">
-  <meta property="og:image" content="https://website-nu-azure-16.vercel.app/share-image.jpg">
+  <meta property="og:url" content="https://marcelogomes.site/about.html">
+  <meta property="og:image" content="https://marcelogomes.site/share-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Marcelo Gomes: AI video ads that tell a story and show your product">
@@ -88,7 +88,7 @@
     }
     .about-bio strong { color: var(--text); font-weight: 600; }
 
-    .about-main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; align-items: start; }
+    .about-main:has(.about-photo) { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; align-items: start; }
     .about-photo {
       aspect-ratio: 4/5; border-radius: 10px; overflow: hidden; background: var(--bg);
       border: 1px solid var(--border);
@@ -208,7 +208,7 @@
     .btn-save:hover { background: var(--navy); }
 
     @media (max-width: 900px) {
-      .about-main { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+      .about-main:has(.about-photo) { grid-template-columns: minmax(0, 1fr); gap: 40px; }
       .about-photo { max-width: 340px; width: 100%; }
     }
     @media (max-width: 600px) {
@@ -236,8 +236,8 @@
     <p class="about-label">About</p>
     <div class="about-main">
       <p class="about-bio" id="about-bio">I've made <strong>300+ short video ads</strong> for brands and apps.<br><br>AI video isn't a shortcut. In the right hands, it's a production studio, one that moves at the speed of a good idea. I started in creative work and got pulled deeper into AI as the tools got serious. Now I build brand campaigns, short films, UGC ads, and visual stories for brands, agencies, and creators.<br><br>Based in Europe. Working globally. No crew, no location fees, no six-week timelines.<br><br><strong>Just send me the brief.</strong></p>
-      <!-- PHOTO: replace the span with <img src="marcelo-gomes.jpg" alt="Marcelo Gomes"> -->
-      <div class="about-photo"><span>Photo of Marcelo</span></div>
+      <!-- PHOTO: when it is ready, add this line here:
+      <div class="about-photo"><img src="marcelo-gomes.jpg" alt="Marcelo Gomes"></div> -->
     </div>
     <div class="about-caps">
       <p class="about-caps-label">Capabilities</p>
