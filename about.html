@@ -3,7 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About — Marcelo Gomes</title>
+  <title>About | Marcelo Gomes</title>
+  <meta name="description" content="I've made 300+ short video ads for brands and apps. AI video ads, story ads and short films, based in Europe and working globally.">
+  <link rel="canonical" href="https://website-nu-azure-16.vercel.app/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Marcelo Gomes">
+  <meta property="og:title" content="About | Marcelo Gomes">
+  <meta property="og:description" content="I've made 300+ short video ads for brands and apps. AI video ads, story ads and short films, based in Europe and working globally.">
+  <meta property="og:url" content="https://website-nu-azure-16.vercel.app/about.html">
+  <meta property="og:image" content="https://website-nu-azure-16.vercel.app/share-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Marcelo Gomes: AI video ads that tell a story and show your product">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -75,6 +87,14 @@
       color: rgba(10,10,10,0.75); max-width: 860px;
     }
     .about-bio strong { color: var(--text); font-weight: 600; }
+
+    .about-main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; align-items: start; }
+    .about-photo {
+      aspect-ratio: 4/5; border-radius: 10px; overflow: hidden; background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 15px; color: #666;
+    }
+    .about-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
     .about-caps {
       margin-top: 60px;
@@ -187,10 +207,16 @@
     }
     .btn-save:hover { background: var(--navy); }
 
+    @media (max-width: 900px) {
+      .about-main { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+      .about-photo { max-width: 340px; width: 100%; }
+    }
     @media (max-width: 600px) {
+      .about-bio { font-size: 21px; line-height: 1.65; }
       #nav { padding: 0 18px; }
       #about { padding-left: 18px; padding-right: 18px; }
       footer { padding: 40px 18px 28px; }
+      .footer-top { flex-wrap: wrap; gap: 20px; }
     }
   </style>
 </head>
@@ -208,7 +234,11 @@
 <section id="about">
   <div class="about-inner">
     <p class="about-label">About</p>
-    <p class="about-bio" id="about-bio">Loading…</p>
+    <div class="about-main">
+      <p class="about-bio" id="about-bio">I've made <strong>300+ short video ads</strong> for brands and apps.<br><br>AI video isn't a shortcut. In the right hands, it's a production studio, one that moves at the speed of a good idea. I started in creative work and got pulled deeper into AI as the tools got serious. Now I build brand campaigns, short films, UGC ads, and visual stories for brands, agencies, and creators.<br><br>Based in Europe. Working globally. No crew, no location fees, no six-week timelines.<br><br><strong>Just send me the brief.</strong></p>
+      <!-- PHOTO: replace the span with <img src="marcelo-gomes.jpg" alt="Marcelo Gomes"> -->
+      <div class="about-photo"><span>Photo of Marcelo</span></div>
+    </div>
     <div class="about-caps">
       <p class="about-caps-label">Capabilities</p>
       <div class="about-caps-list">
@@ -246,7 +276,7 @@
 </button>
 
 <div id="edit-bar">
-  <span class="bar-label">Edit Mode — Shift+E to toggle</span>
+  <span class="bar-label">Edit Mode: Shift+E to toggle</span>
   <button class="bar-btn" onclick="openSettings()">Edit Bio</button>
   <button class="bar-btn done" onclick="toggleEdit()">Done Editing</button>
 </div>
@@ -270,29 +300,15 @@
   </div>
 </div>
 
+<script src="site-data.js"></script>
 <script>
-const SK2 = 'mg_settings_v2';
-const DEF_SETTINGS = {
-  name:     'Marcelo Gomes',
-  eyebrow:  'AI Artist · Visual Storytelling · Europe-based',
-  tagline:  'Visual storytelling, built with AI. Based in Europe.',
-  bio:      'I\'ve produced over <strong>100 short-form video ads and UGC content for Meta</strong> — and the two things clients say most are "I didn\'t know AI could do this" and "how did you make it so fast?"<br><br>That\'s the point.<br><br>AI video isn\'t a shortcut. In the right hands, it\'s a production studio — one that moves at the speed of a good idea. I started in creative work and got pulled deeper into AI as the tools got serious. Now I build brand campaigns, short films, UGC ads, and visual stories for brands, agencies, and creators who need content that performs.<br><br>Based in Europe. Working globally. No crew, no location fees, no six-week timelines.<br><br><strong>Just send me the brief.</strong>',
-  contact:  'I take on a limited number of projects at a time — so when I\'m in, I\'m <strong>fully in</strong>.<br><br>Reach out if you\'re building something worth making.',
-  heroImage:'',
-  email:    'marcelodelvio@gmail.com',
-  copy:     'Marcelo Gomes © 2026 · Europe',
-  linkedin: 'https://www.linkedin.com/in/marcelo-gomes-6b9788258/',
-  instagram:'https://www.instagram.com/marcelo_delvio',
-  youtube:  'https://www.youtube.com/@marcelod%C3%A9lvio',
-};
-
-let settings  = JSON.parse(localStorage.getItem(SK2) || 'null') || DEF_SETTINGS;
+let settings  = loadSettings();
 let editMode  = false;
 
 function el(id) { return document.getElementById(id); }
 
 function applySettings() {
-  document.title = 'About — ' + settings.name;
+  document.title = 'About | ' + settings.name;
   el('about-bio').innerHTML    = settings.bio;
   el('footer-name').textContent = settings.name;
   el('footer-copy').textContent = settings.copy;

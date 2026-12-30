@@ -3,7 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Marcelo Gomes</title>
+  <title>Marcelo Gomes | AI video ads</title>
+  <meta name="description" content="AI video ads that tell a story and show your product. Short ads from €300, story ads and monthly packages. Made for Monnalisa and Kitastic.">
+  <link rel="canonical" href="https://website-nu-azure-16.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Marcelo Gomes">
+  <meta property="og:title" content="Marcelo Gomes | AI video ads">
+  <meta property="og:description" content="AI video ads that tell a story and show your product. Short ads from €300, story ads and monthly packages. Made for Monnalisa and Kitastic.">
+  <meta property="og:url" content="https://website-nu-azure-16.vercel.app/">
+  <meta property="og:image" content="https://website-nu-azure-16.vercel.app/share-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Marcelo Gomes: AI video ads that tell a story and show your product">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -68,6 +80,22 @@
     }
     .nav-links a:hover { color: var(--text); }
 
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 52px; padding: 0 28px; border-radius: 4px;
+      font-family: var(--sans); font-size: 16px; font-weight: 500; line-height: 1.2;
+      background: var(--navy); color: #fff; border: 1px solid var(--navy);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s var(--ease-out);
+    }
+    .btn:hover { background: #063A5E; border-color: #063A5E; }
+    .btn:active { transform: scale(0.98); }
+    .btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+    .btn-light { background: #fff; color: var(--navy); border-color: #fff; }
+    .btn-light:hover { background: #DDF7F7; border-color: #DDF7F7; }
+    .btn-outline { background: rgba(2,26,46,0.35); color: #fff; border-color: rgba(255,255,255,0.65); }
+    .btn-outline:hover { background: rgba(255,255,255,0.14); border-color: #fff; }
+
     /* ── Hero ────────────────────────────────────────────── */
     #hero {
       position: relative; width: 100%; height: 100vh; min-height: 620px;
@@ -127,7 +155,7 @@
     }
     .hero-eyebrow {
       font-size: 13px; font-weight: 500; letter-spacing: 0.22em;
-      text-transform: uppercase; color: rgba(0,200,200,0.8);
+      text-transform: uppercase; color: #3FE0E0;
       margin-bottom: 20px;
       opacity: 0; animation: fadeUp 0.8s var(--ease-out) 0.2s forwards;
     }
@@ -140,40 +168,20 @@
       opacity: 0; animation: fadeUp 1s var(--ease-out) 0.4s forwards;
     }
     .hero-tagline {
-      font-family: var(--serif); font-style: italic; font-weight: 300;
-      font-size: clamp(22px, 3vw, 38px);
-      color: rgba(255,255,255,0.6); letter-spacing: 0.01em;
-      margin-bottom: 52px;
+      font-family: var(--serif); font-style: italic; font-weight: 400;
+      font-size: clamp(24px, 3vw, 38px); line-height: 1.25;
+      color: #fff; letter-spacing: 0.01em;
+      margin-bottom: 36px;
       opacity: 0; animation: fadeUp 0.8s var(--ease-out) 0.7s forwards;
     }
 
-    /* Logo strip */
-    .hero-logos {
-      display: flex; align-items: center; gap: 24px; flex-wrap: wrap; justify-content: center;
+    .hero-actions {
+      display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
       opacity: 0; animation: fadeUp 0.8s var(--ease-out) 1s forwards;
-      margin-top: 8px;
     }
-    .hero-logos-label {
-      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
-      color: rgba(255,255,255,0.35); white-space: nowrap;
-    }
-    .logo-divider {
-      width: 1px; height: 20px; background: rgba(255,255,255,0.18);
-    }
-    .hero-logo-item {
-      font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
-      color: rgba(255,255,255,0.45);
-      transition: color 0.25s;
-      white-space: nowrap;
-    }
-    .hero-logo-item:hover { color: rgba(255,255,255,0.85); }
-
-    /* Top-right label */
-    .hero-meta {
-      position: absolute; top: 28px; right: 32px; z-index: 25;
-      font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
-      color: rgba(0,200,200,0.35); text-align: right; line-height: 1.8;
-      opacity: 0; animation: fadeIn 1s var(--ease-out) 1.2s forwards;
+    .hero-clients {
+      margin-top: 34px; font-size: 17px; color: rgba(255,255,255,0.88);
+      opacity: 0; animation: fadeUp 0.8s var(--ease-out) 1.2s forwards;
     }
     @keyframes fadeUp  { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
     @keyframes fadeIn  { from { opacity:0; } to { opacity:1; } }
@@ -229,7 +237,7 @@
     }
 
     /* ── Work ────────────────────────────────────────────── */
-    #work { background: var(--bg); }
+    #work { background: var(--bg); scroll-margin-top: var(--nav-h); }
     .section-header { display: none; }
     .section-label {
       font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase;
@@ -237,12 +245,16 @@
     }
 
     /* ── Grid ────────────────────────────────────────────── */
+    /* Twelve columns. fitGrid() in the script picks each card's size so every row ends flush */
     #projects-grid {
-      display: grid; grid-template-columns: repeat(3,1fr); gap: var(--gap);
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap);
     }
-    .project-card            { grid-column: span 1; }
-    .project-card.wide       { grid-column: span 2; }
-    .project-card.full       { grid-column: span 3; }
+    .project-card, .add-card  { grid-column: span 4; }
+    .project-card.g-big       { grid-column: span 8; grid-row: span 2; aspect-ratio: auto; }
+    .project-card.g-tall      { grid-row: span 2; aspect-ratio: auto; }
+    .project-card.g-quarter   { grid-column: span 3; }
+    .project-card.g-half      { grid-column: span 6; }
+    .project-card.g-full      { grid-column: 1 / -1; }
 
     .project-card {
       position: relative; aspect-ratio: 16/10;
@@ -287,8 +299,8 @@
     .card-badge {
       position: absolute; top: 14px; left: 14px; z-index: 2;
       font-size: 11px; letter-spacing: 0.13em; text-transform: uppercase;
-      background: rgba(255,255,255,0.06); backdrop-filter: blur(8px);
-      color: rgba(255,255,255,0.65); padding: 4px 10px; border-radius: 4px;
+      background: rgba(2,26,46,0.6); backdrop-filter: blur(8px);
+      color: rgba(255,255,255,0.92); padding: 4px 10px; border-radius: 4px;
     }
     .card-play {
       position: absolute; top: 50%; left: 50%; z-index: 2;
@@ -308,7 +320,7 @@
     }
     .card-client {
       display: block; font-size: 12px; letter-spacing: 0.13em;
-      text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 5px;
+      text-transform: uppercase; color: rgba(255,255,255,0.8); margin-bottom: 5px;
     }
     .card-title { font-size: 16px; font-weight: 400; color: #fff; line-height: 1.3; }
 
@@ -407,7 +419,7 @@
       background: var(--bg);
       padding: 80px 32px 80px;
     }
-    /* No centering, no grid — full width with section padding only */
+    /* No centering, no grid: full width with section padding only */
     .faq-heading {
       font-family: var(--serif); font-weight: 700;
       font-size: clamp(36px, 4vw, 60px);
@@ -428,7 +440,7 @@
     }
     .faq-q:hover { color: #555; }
 
-    /* Plain "+" — no circle, no border */
+    /* Plain "+": no circle, no border */
     .faq-icon {
       flex-shrink: 0;
       font-size: 22px; font-weight: 300; color: #aaa; line-height: 1;
@@ -448,7 +460,7 @@
       color: #888888; max-width: 720px;
     }
 
-    /* Edit controls — hidden in view mode, shown only in edit mode */
+    /* Edit controls: hidden in view mode, shown only in edit mode */
     .faq-edit-controls { display: none !important; }
     .edit-mode .faq-edit-controls { display: flex !important; gap: 6px; margin-left: auto; margin-right: 12px; }
     .faq-ce-btn {
@@ -648,25 +660,102 @@
       background: rgba(2,26,46,0.97);
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
-      opacity: 0; pointer-events: none; transition: opacity 0.3s;
+      overflow-y: auto; padding: 24px 0;
+      opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.3s, visibility 0.3s;
     }
-    #lightbox.open { opacity: 1; pointer-events: all; }
+    #lightbox.open { opacity: 1; visibility: visible; pointer-events: all; }
     .lb-video {
       width: min(90vw, 1200px); aspect-ratio: 16/9;
+      flex-shrink: 0; margin-top: auto;
       background: #000; border-radius: 2px; overflow: hidden;
     }
+    /* Upright videos: as tall as the screen allows, never wider than it */
+    .lb-video.lb-upright {
+      aspect-ratio: var(--lb-ratio);
+      width: min(90vw, calc((100vh - 170px) * (var(--lb-ratio))));
+    }
+    /* Videos with a description: leave room for the text underneath */
+    @media (min-width: 601px) {
+      .lb-details .lb-video { width: min(90vw, 1200px, calc(max(100vh - 310px, 220px) * (var(--lb-ratio)))); }
+    }
     .lb-video video, .lb-video iframe { width: 100%; height: 100%; border: none; }
-    .lb-info { margin-top: 18px; text-align: center; }
+    .lb-info { margin: 18px 0 auto; padding: 0 24px; text-align: center; }
+    .lb-info p:empty, .lb-link[hidden] { display: none; }
+    .lb-desc { margin: 10px auto 0; max-width: 620px; font-size: 16px; line-height: 1.55; color: rgba(255,255,255,0.86); }
+    .lb-role { margin-top: 8px; font-size: 15px; color: rgba(255,255,255,0.66); }
+    .lb-link {
+      display: inline-block; margin-top: 10px; padding: 6px 0; font-size: 16px; color: #3FE0E0;
+      text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px;
+    }
+    .lb-link:hover { color: #fff; }
+    .lb-link:focus-visible { outline: 2px solid #3FE0E0; outline-offset: 4px; }
     .lb-title { font-family: var(--serif); font-size: 22px; font-weight: 300; color: #fff; }
     .lb-cat { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(0,200,200,0.6); margin-top: 5px; }
     .lb-close {
-      position: absolute; top: 24px; right: 24px;
+      position: fixed; z-index: 1; top: 24px; right: 24px;
       width: 38px; height: 38px; border-radius: 50%;
       border: 1.5px solid rgba(255,255,255,0.15);
       display: flex; align-items: center; justify-content: center;
       color: rgba(255,255,255,0.5); font-size: 18px; transition: all 0.2s;
     }
     .lb-close:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
+
+    /* ── What I can make for you ─────────────────────────── */
+    .services { background: var(--bg-white); border-top: 1px solid var(--border); padding: 90px 32px; }
+    .services .sf-title { margin-bottom: 44px; }
+    .service {
+      display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+      gap: 32px; align-items: baseline; padding: 32px 0; border-top: 1px solid #DDDDDD;
+    }
+    .service-name { font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.1; }
+    .service-text { font-size: 18px; line-height: 1.6; color: #444; max-width: 46ch; }
+    .service-price { font-size: 19px; font-weight: 500; text-align: right; }
+    .services .btn, #faq .btn { margin-top: 40px; }
+
+    /* ── AI Short Dramas ─────────────────────────────────── */
+    #dramas { background: var(--bg); padding: 80px 0 90px; }
+    .drama-list {
+      display: grid; gap: 48px 32px; padding: 0 32px;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr));
+    }
+    .drama {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 28px; align-items: end; text-align: left; border-radius: 10px;
+    }
+    .drama:only-child {
+      grid-column: 1 / -1; justify-self: start;
+      grid-template-columns: minmax(0, 460px) minmax(0, auto); gap: 48px;
+    }
+    .drama:focus-visible { outline: 2px solid var(--navy); outline-offset: 6px; }
+    .drama-poster {
+      display: block; position: relative; overflow: hidden;
+      border-radius: 10px; background: var(--card);
+    }
+    .drama-poster img { transition: transform 0.7s var(--ease-out); }
+    .drama:hover .drama-poster img { transform: scale(1.03); }
+    .drama-play {
+      position: absolute; right: 18px; bottom: 18px;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: rgba(2,26,46,0.78); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.3s var(--ease-out);
+    }
+    .drama-play svg { width: 19px; height: 19px; margin-left: 3px; }
+    .drama:hover .drama-play { transform: scale(1.1); }
+    .drama:active .drama-play { transform: scale(0.95); }
+    .drama-info { display: block; padding-bottom: 6px; }
+    .drama-client {
+      display: block; margin-bottom: 12px; font-size: 12px; letter-spacing: 0.13em;
+      text-transform: uppercase; color: #666;
+    }
+    .drama-title {
+      display: block; font-family: var(--serif); font-weight: 400;
+      font-size: clamp(34px, 3.4vw, 48px); line-height: 1.02; letter-spacing: -0.02em;
+    }
+    .drama-label { display: block; margin-top: 14px; font-size: 17px; color: #666; }
+    @media (prefers-reduced-motion: reduce) {
+      .drama-poster img, .drama-play { transition: none; }
+    }
 
     /* ── Scroll Stoppers (horizontal carousel) ───────────── */
     #shortform {
@@ -718,7 +807,7 @@
       width: 100%; height: 100%; object-fit: cover; display: block;
       position: absolute; inset: 0;
     }
-    /* YouTube preview iframe — injected by JS when card is clicked */
+    /* YouTube preview iframe: injected by JS when card is clicked */
     .sf-yt-preview {
       position: absolute; inset: 0; z-index: 1;
       opacity: 0; transition: opacity 0.4s;
@@ -732,7 +821,7 @@
       background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 50%);
       pointer-events: none;
     }
-    /* Play icon — shows every card can be clicked, hidden once its video plays */
+    /* Play icon: shows every card can be clicked, hidden once its video plays */
     .sf-play {
       position: absolute; top: 50%; left: 50%; z-index: 4;
       transform: translate(-50%, -50%);
@@ -755,7 +844,7 @@
       background: rgba(255,255,255,0.08); backdrop-filter: blur(8px);
       color: rgba(255,255,255,0.7); padding: 3px 9px; border-radius: 4px;
     }
-    /* Unmute button — appears on active card, tap to enable sound */
+    /* Unmute button: appears on active card, tap to enable sound */
     .sf-unmute-btn {
       position: absolute; bottom: 56px; right: 14px; z-index: 6;
       display: flex; align-items: center; gap: 6px;
@@ -804,7 +893,7 @@
       display: block;
     }
 
-    /* Row drift directions — alternating, staggered offsets */
+    /* Row drift directions: alternating, staggered offsets */
     @keyframes drift-left {
       from { transform: translateX(0);    }
       to   { transform: translateX(-50%); }
@@ -818,7 +907,7 @@
     .mosaic-row:nth-child(3) { animation: drift-left  30s linear infinite; animation-delay: -6s;  }
     .mosaic-row:nth-child(4) { animation: drift-right 36s linear infinite; animation-delay: -20s; }
 
-    /* 3D tilt — applied one cell at a time via JS */
+    /* 3D tilt: applied one cell at a time via JS */
     @keyframes mosaic-tilt {
       0%   { transform: rotateX(0deg)   rotateY(0deg)   scale3d(1,    1,    1);    }
       20%  { transform: rotateX(6deg)   rotateY(-10deg) scale3d(1.09, 1.09, 1.09); }
@@ -830,24 +919,30 @@
       animation: mosaic-tilt 3.4s ease-in-out forwards;
     }
 
-    /* Flat dark-blue overlay — sits above mosaic, below text */
+    /* Flat dark-blue overlay: sits above mosaic, below text */
     .mosaic-overlay {
       position: absolute; inset: 0; z-index: 5; pointer-events: none;
-      background: rgba(2, 26, 46, 0.55);
+      background:
+        radial-gradient(ellipse 62% 58% at 50% 50%, rgba(2,26,46,0.62) 0%, rgba(2,26,46,0.4) 55%, transparent 100%),
+        rgba(2, 26, 46, 0.62);
     }
 
     /* ── Responsive ──────────────────────────────────────── */
     @media (max-width: 900px) {
-      #projects-grid { grid-template-columns: repeat(2,1fr); }
-      .project-card.full { grid-column: span 2; }
+      .project-card.project-card, .add-card { grid-column: span 6; grid-row: auto; aspect-ratio: 16/10; }
+      .project-card.g-big, .project-card.g-full, .project-card.t-full { grid-column: 1 / -1; }
       .contact-inner { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
+      .drama, .drama:only-child { grid-template-columns: minmax(0, 1fr); gap: 20px; justify-self: stretch; }
       #nav { padding: 0 18px; }
       .hero-content { padding: 0 18px 36px; }
-      #projects-grid { grid-template-columns: 1fr; }
-      .project-card.wide,.project-card.full { grid-column: span 1; }
+      .project-card.project-card, .add-card { grid-column: 1 / -1; }
+      .services { padding: 64px 18px; }
+      .service { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 26px 0; }
+      .service-price { text-align: left; }
       footer { padding: 40px 18px 28px; }
+      .footer-top { flex-wrap: wrap; gap: 20px; }
       .section-header, #faq, #contact-section { padding-left: 18px; padding-right: 18px; }
       .sf-track-wrap { padding: 24px calc(50vw - 130px); gap: 12px; }
     }
@@ -867,7 +962,7 @@
 
 <!-- Hero -->
 <section id="hero">
-  <!-- Netflix-style mosaic grid — 4 drifting rows, each row seamlessly looped -->
+  <!-- Netflix-style mosaic grid: 4 drifting rows, each row seamlessly looped -->
   <div class="hero-mosaic">
     <!-- Row 1 → drifts left -->
     <div class="mosaic-row">
@@ -883,11 +978,11 @@
     <!-- Row 2 → drifts right -->
     <div class="mosaic-row">
       <div class="mosaic-cell"><img src="hero-images/hero-05.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell"><img src="hero-images/hero-06.png" alt="" loading="eager"></div>
+      <div class="mosaic-cell"><img src="hero-images/hero-walter.jpg" alt="" loading="eager"></div>
       <div class="mosaic-cell"><img src="hero-images/hero-07.png" alt="" loading="eager"></div>
       <div class="mosaic-cell"><img src="hero-images/hero-08.png" alt="" loading="eager"></div>
       <div class="mosaic-cell" aria-hidden="true"><img src="hero-images/hero-05.png" alt="" loading="eager"></div>
-      <div class="mosaic-cell" aria-hidden="true"><img src="hero-images/hero-06.png" alt="" loading="eager"></div>
+      <div class="mosaic-cell" aria-hidden="true"><img src="hero-images/hero-walter.jpg" alt="" loading="eager"></div>
       <div class="mosaic-cell" aria-hidden="true"><img src="hero-images/hero-07.png" alt="" loading="eager"></div>
       <div class="mosaic-cell" aria-hidden="true"><img src="hero-images/hero-08.png" alt="" loading="eager"></div>
     </div>
@@ -923,25 +1018,15 @@
   <div class="hero-image-wrap" id="hero-image-wrap" style="display:none">
     <img id="hero-img" src="" alt="">
   </div>
-  <div class="hero-meta" id="hero-meta">
-    AI Artist<br>Visual Storytelling<br>Europe-based
-  </div>
   <div class="hero-content">
-    <p class="hero-eyebrow" id="hero-eyebrow">AI Artist · Visual Storytelling · Europe-based</p>
+    <p class="hero-eyebrow" id="hero-eyebrow">AI video ads · Based in Europe</p>
     <h1 class="hero-name" id="hero-name">Marcelo Gomes</h1>
-    <p class="hero-tagline" id="hero-tagline">AI-generated visuals for brands that want to look different.</p>
-    <div class="hero-logos" id="hero-logos">
-      <span class="hero-logos-label">Working with</span>
-      <div class="logo-divider"></div>
-      <span class="hero-logo-item">Sora</span>
-      <span class="hero-logo-item">Runway</span>
-      <span class="hero-logo-item">Kling</span>
-      <span class="hero-logo-item">Pika</span>
-      <span class="hero-logo-item">VEO</span>
-      <span class="hero-logo-item">Seedance</span>
-      <span class="hero-logo-item">Midjourney</span>
-      <span class="hero-logo-item">Stable Diffusion</span>
+    <p class="hero-tagline" id="hero-tagline">AI video ads that tell a story and show your product.</p>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="contact.html">Get a quote</a>
+      <a class="btn btn-outline" href="#work">See the work</a>
     </div>
+    <p class="hero-clients">Made for Monnalisa · Kitastic</p>
   </div>
   <div class="hero-rule"></div>
 </section>
@@ -957,6 +1042,17 @@
       <span>Add Project</span>
     </div>
   </div>
+</section>
+
+<!-- AI Short Dramas: the videos are listed in DRAMAS in the script below -->
+<section id="dramas">
+  <div class="sf-header-row">
+    <div>
+      <p class="sf-label">AI Short Dramas</p>
+      <h2 class="sf-title">Stories Made With AI</h2>
+    </div>
+  </div>
+  <div class="drama-list" id="drama-list"></div>
 </section>
 
 <!-- TO ADD MORE SHORTS: copy a card block and update the YouTube ID in both the href and the thumbnail src -->
@@ -1035,11 +1131,33 @@
   </div>
 </section>
 
+<!-- What I can make for you -->
+<section class="services" id="services">
+  <h2 class="sf-title">What I can make for you</h2>
+  <div class="service">
+    <h3 class="service-name">Short ads</h3>
+    <p class="service-text">Hooks and social ads in several versions.</p>
+    <p class="service-price">From €300 per ad</p>
+  </div>
+  <div class="service">
+    <h3 class="service-name">Story ads</h3>
+    <p class="service-text">Longer ads with characters, dialogue and a real story.</p>
+    <p class="service-price">Quoted per project</p>
+  </div>
+  <div class="service">
+    <h3 class="service-name">Monthly package</h3>
+    <p class="service-text">New ads every month for one brand.</p>
+    <p class="service-price">From €1,500 per month</p>
+  </div>
+  <a class="btn" href="contact.html">Get a quote</a>
+</section>
+
 <!-- FAQ -->
 <section id="faq">
   <div class="faq-inner">
     <h2 class="faq-heading">FAQ</h2>
     <div id="faq-list"></div>
+    <a class="btn" href="contact.html">Get a quote</a>
   </div>
 </section>
 
@@ -1064,7 +1182,7 @@
 
 <!-- Edit toolbar -->
 <div id="edit-bar">
-  <span class="bar-label">Edit Mode — drag to reorder · click cards to edit</span>
+  <span class="bar-label">Edit Mode: drag to reorder · click cards to edit</span>
   <button class="bar-btn" onclick="openSettings()">Site Settings</button>
   <button class="bar-btn" onclick="exportJSON()">Export</button>
   <button class="bar-btn done" onclick="toggleEdit()">Done Editing</button>
@@ -1179,59 +1297,86 @@
   <div class="lb-info">
     <h2 class="lb-title" id="lb-title"></h2>
     <p class="lb-cat" id="lb-cat"></p>
+    <p class="lb-desc" id="lb-desc"></p>
+    <p class="lb-role" id="lb-role"></p>
+    <a class="lb-link" id="lb-link" target="_blank" rel="noopener" hidden></a>
   </div>
 </div>
 
+<script src="site-data.js"></script>
 <script>
 /* ── Storage keys ──────────────────────────────────── */
 const SK  = 'mg_projects_v2';
-const SK2 = 'mg_settings_v2';
-const SK3 = 'mg_faqs_v2';
 const SK4 = 'mg_shortform_v1';
+const SK5 = 'mg_monnalisa_swap_v1';
+const SK6 = 'mg_client_details_v1';
 
 /* ── Defaults ──────────────────────────────────────── */
+/* Client work first, then personal films. A clientUrl adds the "Client:" line and the "Visit" link */
 const DEF_PROJECTS = [
-  { id:'p1', title:'Luxury Jewelry Campaign', client:'', category:'AI Campaign', layout:'wide', thumbnail:'https://img.youtube.com/vi/9KyY4RuutA8/maxresdefault.jpg', videoUrl:'https://youtu.be/9KyY4RuutA8' },
-  { id:'p2', title:'Why Be Normal?', client:'A Short Story Made With AI', category:'Short Film', layout:'normal', thumbnail:'https://img.youtube.com/vi/RnxDE5Z7FH8/maxresdefault.jpg', videoUrl:'https://youtu.be/RnxDE5Z7FH8' },
-  { id:'p3', title:'Historical Reenactment', client:'', category:'Short Film / Documentary', layout:'normal', thumbnail:'https://img.youtube.com/vi/srFNGtWvk0w/maxresdefault.jpg', videoUrl:'https://youtu.be/srFNGtWvk0w' },
-  { id:'p4', title:'Lego Short Film', client:'', category:'Short Film', layout:'normal', thumbnail:'https://img.youtube.com/vi/ur4mdY4QwRE/maxresdefault.jpg', videoUrl:'https://youtu.be/ur4mdY4QwRE' },
-  { id:'p5', title:'AI Commercial', client:'', category:'AI Campaign', layout:'normal', thumbnail:'https://img.youtube.com/vi/tgtaMcXLwdU/maxresdefault.jpg', videoUrl:'https://youtu.be/tgtaMcXLwdU' },
-  { id:'p6', title:'Radiant', client:'', category:'AI Campaign', layout:'wide', thumbnail:'https://img.youtube.com/vi/Y0L7iuoQcPU/maxresdefault.jpg', videoUrl:'https://youtu.be/Y0L7iuoQcPU' },
+  { id:'p5', title:'Monnalisa: Back to School', category:'AI Campaign', layout:'wide', thumbnail:'https://img.youtube.com/vi/Gj92rn5Ps20/maxresdefault.jpg', videoUrl:'https://youtu.be/Gj92rn5Ps20',
+    client:'Monnalisa', clientUrl:'https://www.monnalisa.com', role:'AI video generation and editing',
+    description:'Two girls laugh and run through an elegant old French school in their uniforms. An AI fashion film for Monnalisa, the Italian luxury childrenswear brand.' },
+  { id:'p6', title:'Monnalisa: Daily Adventures', category:'AI Campaign', layout:'normal', thumbnail:'https://img.youtube.com/vi/eVhz7PbDwGc/maxresdefault.jpg', videoUrl:'https://youtu.be/eVhz7PbDwGc',
+    client:'Monnalisa', clientUrl:'https://www.monnalisa.com', role:'AI video generation and editing',
+    description:'A little girl in a cream coat explores a stone courtyard full of flower pots. An AI fashion film for Monnalisa, the Italian luxury childrenswear brand.' },
+  { id:'p7', title:'Monnalisa: Cute Leopard', category:'AI Campaign', layout:'normal', thumbnail:'https://img.youtube.com/vi/cL0rMvGgSAk/maxresdefault.jpg', videoUrl:'https://youtu.be/cL0rMvGgSAk',
+    client:'Monnalisa', clientUrl:'https://www.monnalisa.com', role:'AI video generation and editing',
+    description:'Two small kids hug and laugh in a golden field, dressed in leopard print and denim. An AI fashion film for Monnalisa, the Italian luxury childrenswear brand.' },
+  { id:'p1', title:'Luxury Jewelry Campaign', client:'', category:'Concept', layout:'normal', thumbnail:'https://img.youtube.com/vi/9KyY4RuutA8/maxresdefault.jpg', videoUrl:'https://youtu.be/9KyY4RuutA8' },
+  { id:'p2', title:'Why Be Normal?', client:'A Short Story Made With AI', category:'Concept', layout:'normal', thumbnail:'https://img.youtube.com/vi/RnxDE5Z7FH8/maxresdefault.jpg', videoUrl:'https://youtu.be/RnxDE5Z7FH8' },
+  { id:'p3', title:'Historical Reenactment', client:'', category:'Concept', layout:'normal', thumbnail:'https://img.youtube.com/vi/srFNGtWvk0w/maxresdefault.jpg', videoUrl:'https://youtu.be/srFNGtWvk0w' },
+  { id:'p4', title:'Lego Short Film', client:'', category:'Concept', layout:'normal', thumbnail:'https://img.youtube.com/vi/ur4mdY4QwRE/maxresdefault.jpg', videoUrl:'https://youtu.be/ur4mdY4QwRE' },
 ];
 
-const DEF_SETTINGS = {
-  name:     'Marcelo Gomes',
-  eyebrow:  'AI Artist · Visual Storytelling · Europe-based',
-  tagline:  'AI-generated visuals for brands that want to look different.',
-  bio:      'I\'ve produced over <strong>100 short-form video ads and UGC content for Meta</strong> — and the two things clients say most are "I didn\'t know AI could do this" and "how did you make it so fast?"<br><br>That\'s the point.<br><br>AI video isn\'t a shortcut. In the right hands, it\'s a production studio — one that moves at the speed of a good idea. I started in creative work and got pulled deeper into AI as the tools got serious. Now I build brand campaigns, short films, UGC ads, and visual stories for brands, agencies, and creators who need content that performs.<br><br>Based in Europe. Working globally. No crew, no location fees, no six-week timelines.<br><br><strong>Just send me the brief.</strong>',
-  contact:  'I take on a limited number of projects at a time — so when I\'m in, I\'m <strong>fully in</strong>.<br><br>Reach out if you\'re building something worth making.',
-  heroImage:'',
-  email:    'marcelodelvio@gmail.com',
-  copy:     'Marcelo Gomes © 2026 · Europe',
-  linkedin:  'https://www.linkedin.com/in/marcelo-gomes-6b9788258/',
-  instagram: 'https://www.instagram.com/marcelo_delvio',
-  youtube:   'https://www.youtube.com/@marcelod%C3%A9lvio',
-};
+/* Kept but not shown on the site. TO BRING ONE BACK: move its line up into DEF_PROJECTS.
+   A browser that has saved edits of its own needs it re-added there with Edit → Add Project. */
+const ARCHIVED_PROJECTS = [
+  { id:'archived-ai-commercial', title:'AI Commercial', client:'', category:'AI Campaign', layout:'normal', thumbnail:'https://img.youtube.com/vi/tgtaMcXLwdU/maxresdefault.jpg', videoUrl:'https://youtu.be/tgtaMcXLwdU' },
+  { id:'archived-radiant', title:'Radiant', client:'', category:'AI Campaign', layout:'wide', thumbnail:'https://img.youtube.com/vi/Y0L7iuoQcPU/maxresdefault.jpg', videoUrl:'https://youtu.be/Y0L7iuoQcPU' },
+];
+
+/* AI Short Dramas. TO ADD ONE: copy the block, put its poster in /posters, set ratio to the video's width/height */
+const DRAMAS = [
+  {
+    title:'Walter & Daisy',
+    label:'Story Ad for Kitastic · 4:19',
+    poster:'posters/walter-and-daisy.jpg',
+    posterAlt:'Walter strokes Daisy, his tabby cat, as she rests in a purple carrier on his lap',
+    videoUrl:'https://youtu.be/h_0inoP3xuI',
+    ratio:'4/5',
+    ownSubtitles:true,
+    client:'Kitastic',
+    clientUrl:'https://kitastic.com',
+    role:'AI video generation and editing',
+    description:'Walter\'s cat Daisy needs a vet, but she is scared and hiding. A rescue worker comes to his door with a carrier that helps her settle. An AI story ad for Kitastic, a US cat carrier brand.',
+  },
+  {
+    title:'You Forgot Your Cat!',
+    label:'Story Ad for Kitastic · 7:58',
+    poster:'posters/you-forgot-your-cat.jpg',
+    posterAlt:'Sarah smiles outside the vet with her black and white cat in a blue carrier',
+    videoUrl:'https://youtu.be/rlKKXczuboY',
+    ratio:'4/5',
+    ownSubtitles:true,
+    client:'Kitastic',
+    clientUrl:'https://kitastic.com',
+    role:'AI video generation and editing',
+    description:'Sarah takes in a frightened cat that screams on every trip. Then a woman in the vet\'s waiting room shows her a calmer way to carry him. An AI story ad for Kitastic, a US cat carrier brand.',
+  },
+];
 
 const DEF_SHORTFORM = [
-  { id:'sf1', title:'Quick Cut — 001', videoUrl:'' },
-  { id:'sf2', title:'Quick Cut — 002', videoUrl:'' },
-  { id:'sf3', title:'Quick Cut — 003', videoUrl:'' },
-  { id:'sf4', title:'Quick Cut — 004', videoUrl:'' },
-  { id:'sf5', title:'Quick Cut — 005', videoUrl:'' },
-];
-
-const DEF_FAQS = [
-  { id:'f1', q:'What types of AI video can you create?', a:'Brand campaigns, short films, music videos, concept pieces, and prompt studies. If it moves and tells a story, I can build it with AI — from fully generative to hybrid live/AI workflows.' },
-  { id:'f2', q:'How long does a project take?', a:'Depends on scope. A single campaign spot can turn around in 1–2 weeks. A short film or series can take 4–8 weeks. I\'ll give you a clear timeline before we start.' },
-  { id:'f3', q:'What tools do you work with?', a:'Sora, Runway Gen-3, Kling, Pika, Stable Diffusion, and whatever new tool ships next. I stay at the edge so you don\'t have to.' },
-  { id:'f4', q:'How much does a project cost?', a:'Every project is scoped individually. Reach out with your brief and I\'ll come back with a clear proposal. No vague retainers, no hourly guesswork.' },
-  { id:'f5', q:'Can you work with existing brand assets?', a:'Yes — logos, color systems, existing footage, photography. I integrate your brand DNA into the AI workflow so the output feels unmistakably yours.' },
+  { id:'sf1', title:'Quick Cut 001', videoUrl:'' },
+  { id:'sf2', title:'Quick Cut 002', videoUrl:'' },
+  { id:'sf3', title:'Quick Cut 003', videoUrl:'' },
+  { id:'sf4', title:'Quick Cut 004', videoUrl:'' },
+  { id:'sf5', title:'Quick Cut 005', videoUrl:'' },
 ];
 
 /* ── State ──────────────────────────────────────────── */
 let projects   = JSON.parse(localStorage.getItem(SK)  || 'null') || DEF_PROJECTS;
-let settings   = JSON.parse(localStorage.getItem(SK2) || 'null') || DEF_SETTINGS;
+let settings   = loadSettings();
 let faqs       = JSON.parse(localStorage.getItem(SK3) || 'null') || DEF_FAQS;
 let shortforms = JSON.parse(localStorage.getItem(SK4) || 'null') || DEF_SHORTFORM;
 
@@ -1245,53 +1390,51 @@ let liveStream= null;
 /* ── Real-video migration (runs once on load) ───────── */
 function migrateRealVideos() {
   const rules = [
-    {
-      test: t => /de castro|zero gravity|brand campaign/i.test(t),
-      data: { title:'Luxury Jewelry Campaign', client:'', category:'AI Campaign', layout:'wide',
-              videoUrl:'https://youtu.be/9KyY4RuutA8',
-              thumbnail:'https://img.youtube.com/vi/9KyY4RuutA8/maxresdefault.jpg' }
-    },
-    {
-      test: t => /the drawing|crossing/i.test(t),
-      data: { title:'Why Be Normal?', client:'A Short Story Made With AI', category:'Short Film', layout:'normal',
-              videoUrl:'https://youtu.be/RnxDE5Z7FH8',
-              thumbnail:'https://img.youtube.com/vi/RnxDE5Z7FH8/maxresdefault.jpg' }
-    },
-    {
-      test: t => /rufus|noche.*music|music video/i.test(t),
-      data: { title:'Historical Reenactment', client:'', category:'Short Film / Documentary', layout:'normal',
-              videoUrl:'https://youtu.be/srFNGtWvk0w',
-              thumbnail:'https://img.youtube.com/vi/srFNGtWvk0w/maxresdefault.jpg' }
-    },
-    {
-      test: t => /^project\s*0?4$/i.test(t.trim()),
-      data: { title:'Lego Short Film', client:'', category:'Short Film', layout:'normal',
-              videoUrl:'https://youtu.be/ur4mdY4QwRE',
-              thumbnail:'https://img.youtube.com/vi/ur4mdY4QwRE/maxresdefault.jpg' }
-    },
-    {
-      test: t => /^project\s*0?5$/i.test(t.trim()),
-      data: { title:'AI Commercial', client:'', category:'AI Campaign', layout:'normal',
-              videoUrl:'https://youtu.be/tgtaMcXLwdU',
-              thumbnail:'https://img.youtube.com/vi/tgtaMcXLwdU/maxresdefault.jpg' }
-    },
-    {
-      test: t => /^project\s*0?6$/i.test(t.trim()),
-      data: { title:'Radiant', client:'', category:'AI Campaign', layout:'wide',
-              videoUrl:'https://youtu.be/Y0L7iuoQcPU',
-              thumbnail:'https://img.youtube.com/vi/Y0L7iuoQcPU/maxresdefault.jpg' }
-    },
+    { test: t => /de castro|zero gravity|brand campaign/i.test(t), id: 'p1' },
+    { test: t => /the drawing|crossing/i.test(t),                  id: 'p2' },
+    { test: t => /rufus|noche.*music|music video/i.test(t),        id: 'p3' },
+    { test: t => /^project\s*0?4$/i.test(t.trim()),                id: 'p4' },
+    { test: t => /^project\s*0?5$/i.test(t.trim()),                id: 'p5' },
+    { test: t => /^project\s*0?6$/i.test(t.trim()),                id: 'p6' },
   ];
   let changed = false;
   projects.forEach(p => {
     for (const rule of rules) {
       if (rule.test(p.title || '')) {
-        Object.assign(p, rule.data);
+        Object.assign(p, DEF_PROJECTS.find(d => d.id === rule.id), { id: p.id });
         changed = true;
         break;
       }
     }
   });
+
+  /* One time only: browsers with a saved project list get the Monnalisa videos too */
+  if (!localStorage.getItem(SK5)) {
+    const swaps = { tgtaMcXLwdU: 'p5', Y0L7iuoQcPU: 'p6' };
+    projects.forEach(p => {
+      const oldId = Object.keys(swaps).find(v => (p.videoUrl || '').includes(v));
+      if (!oldId) return;
+      Object.assign(p, DEF_PROJECTS.find(d => d.id === swaps[oldId]), { id: p.id });
+      changed = true;
+    });
+    const leopard = DEF_PROJECTS.find(d => d.id === 'p7');
+    if (!projects.some(p => p.videoUrl === leopard.videoUrl)) {
+      projects.push({ ...leopard, id: 'p' + Date.now() });
+      changed = true;
+    }
+    localStorage.setItem(SK5, '1');
+  }
+
+  /* One time only: saved lists get the client details, the Concept labels and the new order */
+  if (!localStorage.getItem(SK6)) {
+    if (localStorage.getItem(SK)) {
+      const place = p => { const i = DEF_PROJECTS.findIndex(d => d.videoUrl === p.videoUrl); return i < 0 ? 99 : i; };
+      projects.forEach(p => { if (place(p) < 99) Object.assign(p, DEF_PROJECTS[place(p)], { id: p.id }); });
+      projects.sort((a, b) => place(a) - place(b));
+      changed = true;
+    }
+    localStorage.setItem(SK6, '1');
+  }
   if (changed) saveProjects();
 }
 
@@ -1300,6 +1443,7 @@ function init() {
   migrateRealVideos();
   applySettings();
   renderGrid();
+  renderDramas();
   renderFaqs();
   initSFScroll();
   initAdminReveal();
@@ -1317,7 +1461,6 @@ function applySettings() {
   el('hero-name').textContent    = settings.name;
   el('hero-eyebrow').textContent = settings.eyebrow;
   el('hero-tagline').textContent = settings.tagline;
-  el('hero-meta').innerHTML      = settings.eyebrow.split('·').map(s => s.trim()).join('<br>');
   el('footer-name').textContent  = settings.name;
   el('footer-copy').textContent  = settings.copy;
 
@@ -1336,12 +1479,44 @@ function renderGrid() {
   grid.querySelectorAll('.project-card').forEach(c => c.remove());
   // stat counter removed
   projects.forEach((p,i) => grid.insertBefore(makeCard(p,i), addCard));
+  fitGrid([...grid.querySelectorAll('.project-card')]);
   if (editMode) grid.querySelectorAll('.project-card').forEach(c => c.draggable = true);
+}
+
+/* Real clients read "Client: Name". Other videos show their subtitle, if they have one */
+function clientLine(p) { return p.clientUrl ? 'Client: ' + p.client : (p.client || ''); }
+
+/* Size the cards so no row has an empty gap.
+   Desktop: a wide card gets the next two cards stacked beside it, the rest go in rows of three,
+   and a last row of one, two or four is stretched to fit. Tablet: two per row. */
+function fitGrid(cards) {
+  const layout = i => projects[i]?.layout || 'normal';
+  const finishRows = run => {
+    if (run.length === 1) run[0].classList.add('g-full');
+    else if (run.length % 3 === 1) run.slice(-4).forEach(c => c.classList.add('g-quarter'));
+    else if (run.length % 3 === 2) run.slice(-2).forEach(c => c.classList.add('g-half'));
+  };
+  let i = 0;
+  while (i < cards.length) {
+    const lead = layout(i) === 'normal' ? null : cards[i];
+    const start = lead ? i + 1 : i;
+    let end = start;
+    while (end < cards.length && layout(end) === 'normal') end++;
+    const run = cards.slice(start, end);
+    if (run.length % 2) run[run.length - 1].classList.add('t-full');
+    if (lead && layout(i) === 'wide' && run.length) {
+      lead.classList.add('g-big');
+      if (run.length === 1) run[0].classList.add('g-tall');
+      run.splice(0, 2);
+    } else if (lead) lead.classList.add('g-full');
+    finishRows(run);
+    i = end;
+  }
 }
 
 function makeCard(p, i) {
   const div = document.createElement('div');
-  div.className = 'project-card' + (p.layout==='wide'?' wide':p.layout==='full'?' full':'');
+  div.className = 'project-card';
   div.dataset.id  = p.id;
   div.dataset.idx = i;
   div.draggable   = false;
@@ -1353,7 +1528,7 @@ function makeCard(p, i) {
     <span class="card-badge">${esc(p.category||'')}</span>
     <div class="card-play"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></div>
     <div class="card-info">
-      <span class="card-client">${esc(p.client||'')}</span>
+      <span class="card-client">${esc(clientLine(p))}</span>
       <h3 class="card-title">${esc(p.title||'Untitled')}</h3>
     </div>
     <div class="card-controls">
@@ -1432,6 +1607,28 @@ function makeCard(p, i) {
     }
   });
   return div;
+}
+
+/* ── AI Short Dramas ────────────────────────────────── */
+function renderDramas() {
+  DRAMAS.forEach(d => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'drama';
+    btn.setAttribute('aria-label', `Play ${d.title}, ${d.label}`);
+    btn.innerHTML = `
+      <span class="drama-poster" style="aspect-ratio:${d.ratio}">
+        <img src="${d.poster}" alt="${esc(d.posterAlt)}" loading="lazy">
+        <span class="drama-play"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></span>
+      </span>
+      <span class="drama-info">
+        ${d.clientUrl ? `<span class="drama-client">${esc(clientLine(d))}</span>` : ''}
+        <span class="drama-title">${esc(d.title)}</span>
+        <span class="drama-label">${esc(d.label)}</span>
+      </span>`;
+    btn.addEventListener('click', () => openLB({ ...d, category: d.label }));
+    el('drama-list').appendChild(btn);
+  });
 }
 
 /* ── FAQ ────────────────────────────────────────────── */
@@ -1716,10 +1913,10 @@ function initSFScroll() {
 
     const preview = card.querySelector('.sf-yt-preview');
     if (preview.querySelector('iframe')) {
-      /* Already loaded — just resume playback (instant, no reload!) */
+      /* Already loaded: just resume playback (instant, no reload!) */
       sendCmd(card, 'playVideo');
     } else {
-      /* First time loading this card — inject muted iframe (autoplay allowed muted) */
+      /* First time loading this card: inject muted iframe (autoplay allowed muted) */
       preview.innerHTML = `<iframe src="https://www.youtube.com/embed/${card.dataset.ytid}?enablejsapi=1&autoplay=1&mute=1&controls=0&rel=0&modestbranding=1" allow="autoplay" frameborder="0"></iframe>`;
       /* YouTube only reports when a video ends after this handshake */
       const iframe = preview.querySelector('iframe');
@@ -1766,7 +1963,7 @@ function initSFScroll() {
   wrap.addEventListener('focusin', (e) => { keyboardFocus = e.target.matches(':focus-visible'); });
   wrap.addEventListener('focusout', () => { keyboardFocus = false; });
 
-  /* Jump between the copies when the center leaves the real set — the view looks identical */
+  /* Jump between the copies when the center leaves the real set: the view looks identical */
   const keepInLoop = () => {
     const start = centeredLeft(cards[0]);
     const width = setWidth();
@@ -1811,7 +2008,7 @@ function initSFScroll() {
     }, { threshold: 0.05 }).observe(section);
   }
 
-  /* Start with 4th card centered — shows cards 1–3 to the left, no autoplay on load */
+  /* Start with 4th card centered: shows cards 1 to 3 to the left, no autoplay on load */
   const startCard = cards[3] || cards[0];
   if (startCard) wrap.scrollLeft = centeredLeft(startCard);
   requestAnimationFrame(() => updateScales());
@@ -1909,13 +2106,23 @@ function stopRec() {
 /* ── Lightbox ───────────────────────────────────────── */
 function openLB(p) {
   el('lb-title').textContent = p.title;
-  el('lb-cat').textContent   = [p.category, p.client].filter(Boolean).join(' — ');
+  el('lb-cat').textContent   = p.clientUrl ? '' : [p.category, p.client].filter(Boolean).join(' · ');
+  el('lb-desc').textContent  = p.description || '';
+  el('lb-role').textContent  = p.role ? 'My role: ' + p.role : '';
+  const link = el('lb-link');
+  link.hidden = !p.clientUrl;
+  if (p.clientUrl) { link.href = p.clientUrl; link.textContent = 'Visit ' + p.client; }
+  el('lightbox').classList.toggle('lb-details', !!p.description);
+  el('lightbox').scrollTop = 0;
   const wrap = el('lb-video'); wrap.innerHTML = '';
+  wrap.classList.toggle('lb-upright', !!p.ratio);
+  wrap.style.setProperty('--lb-ratio', p.ratio || '16/9');
   if (!p.videoUrl) {
     wrap.innerHTML = '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.12);font-size:10px;letter-spacing:.18em;text-transform:uppercase">No video attached</div>';
   } else if (/youtube\.com|youtu\.be/.test(p.videoUrl)) {
     const vid = p.videoUrl.match(/(?:youtu\.be\/|v=)([^&?/]{11})/)?.[1]||'';
-    wrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${vid}?autoplay=1" allow="autoplay;fullscreen" allowfullscreen></iframe>`;
+    wrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${vid}?autoplay=1${p.ownSubtitles ? '&enablejsapi=1' : ''}" allow="autoplay;fullscreen" allowfullscreen></iframe>`;
+    if (p.ownSubtitles) hideYouTubeCaptions(wrap.querySelector('iframe'));
   } else if (/vimeo\.com/.test(p.videoUrl)) {
     const vid = p.videoUrl.split('/').pop();
     wrap.innerHTML = `<iframe src="https://player.vimeo.com/video/${vid}?autoplay=1" allow="autoplay;fullscreen" allowfullscreen></iframe>`;
@@ -1923,6 +2130,22 @@ function openLB(p) {
     wrap.innerHTML = `<video src="${p.videoUrl}" controls autoplay playsinline></video>`;
   }
   el('lightbox').classList.add('open');
+}
+/* Subtitles are already in the picture, so switch off YouTube's automatic ones when playback starts */
+function hideYouTubeCaptions(iframe) {
+  const send = msg => iframe.contentWindow?.postMessage(JSON.stringify(msg), '*');
+  const onMessage = e => {
+    if (!iframe.isConnected) { window.removeEventListener('message', onMessage); return; }
+    if (e.source !== iframe.contentWindow) return;
+    try {
+      const data = JSON.parse(e.data);
+      if (data.info?.playerState !== 1) return;
+      send({ event: 'command', func: 'unloadModule', args: ['captions'] });
+      window.removeEventListener('message', onMessage);
+    } catch (_) {}
+  };
+  window.addEventListener('message', onMessage);
+  iframe.addEventListener('load', () => send({ event: 'listening', id: 'lightbox', channel: 'widget' }));
 }
 function closeLB() { el('lightbox').classList.remove('open'); el('lb-video').innerHTML=''; }
 
@@ -1965,7 +2188,7 @@ function exportJSON() {
 
 init();
 
-/* ── Mosaic 3D tilt — one cell at a time, auto-cycling ─ */
+/* ── Mosaic 3D tilt: one cell at a time, auto-cycling ─ */
 (function () {
   const cells = Array.from(document.querySelectorAll('.mosaic-cell'));
   let idx = 0;
